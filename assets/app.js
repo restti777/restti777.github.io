@@ -20,7 +20,7 @@
      Пока адрес пустой, форма честно пишет,
      что отправка не настроена. Подробности — в WORKER-SETUP.md.
      ========================================================= */
-  var LEADS_URL = "";
+  var LEADS_URL = "https://solitary-dawn-3b10.pahaselez323.workers.dev";
 
   /* ---------- ТЕМА ---------- */
   var THEME_KEY = "portfolio-theme";
@@ -415,4 +415,5 @@
     years[y].textContent = new Date().getFullYear();
   }
 })();
+
 
