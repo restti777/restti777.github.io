@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Проекты — Re</title>
+<meta name="description" content="Проекты: Dusk VPN — сервис свободного интернета в Telegram, бот для заявок и записи, лендинг для бизнеса с формой заявок в Telegram.">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem("portfolio-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body data-page="projects">
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<nav class="site-nav" id="siteNav">
+  <a class="logo" href="index.html"><span class="logo-mark">Re</span><span class="dim">.dev</span></a>
+  <div class="nav-links">
+    <a href="index.html" data-page-link="home">Главная</a>
+    <a href="projects.html" data-page-link="projects">Проекты</a>
+    <a href="about.html" data-page-link="about">О себе</a>
+    <a href="contact.html" data-page-link="contact">Контакты</a>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Сменить тему">◐</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+
+  <header class="page-head">
+    <div class="container">
+      <div class="kicker">Проекты</div>
+      <h1>Что уже сделано</h1>
+      <p class="lead">
+        Один проект — флагманский, сейчас приостановлен, ещё два — примеры работ,
+        которые показывают, что я делаю.
+      </p>
+
+      <div class="filter-bar" id="filterBar" role="group" aria-label="Фильтр проектов">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button class="filter-btn" type="button" data-filter="bots" aria-pressed="false">Telegram-боты</button>
+        <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Сайты</button>
+        <button class="filter-btn" type="button" data-filter="automation" aria-pressed="false">Автоматизация</button>
+        <span class="filter-count">показано: <b id="projectCount">3</b></span>
+      </div>
+    </div>
+  </header>
+
+  <section style="padding-top: 0;">
+    <div class="container">
+      <div class="projects">
+        <article class="project reveal" data-tags="bots automation">
+          <div class="project-cover" aria-hidden="true"><svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#171716"/><circle class="sun" cx="160" cy="76" r="42" fill="#d96a3b"/><circle cx="42" cy="28" r="3" fill="#f2efe8"/><circle cx="282" cy="24" r="3" fill="#f2efe8"/><circle cx="248" cy="52" r="2" fill="#f2efe8"/><path d="M0 118 L80 82 L150 118 L230 84 L320 118" fill="none" stroke="#f2efe8" stroke-opacity=".5" stroke-width="2"/><text x="16" y="140" fill="#f2efe8" font-size="12" font-family="monospace">DUSK · TELEGRAM</text></svg></div>
+          <div class="project-top">
+            <div>
+              <h3>Dusk VPN</h3>
+              <div class="role">Сервис свободного интернета в Telegram · всё сделано мной</div>
+            </div>
+            <div class="year">2025</div>
+          </div>
+          <p>
+            Идея, бот, выдача доступа, оплата и инфраструктура — полностью мой проект.
+            Пользователь открывал бота, получал доступ и пользовался сервисом без
+            инструкций и переписки с поддержкой.
+          </p>
+          <div class="tags">
+            <span class="tag">Telegram Bot</span>
+            <span class="tag">Python</span>
+            <span class="tag">Инфраструктура</span>
+            <span class="tag">Оплата</span>
+          </div>
+          <div class="result"><b>приостановлен</b> работал и приносил живых пользователей</div>
+          <div class="foot">
+            <span class="tag">сольный проект</span>
+            <span class="tag">детали конфиденциальны</span>
+          </div>
+        </article>
+
+        <article class="project reveal" data-tags="bots" data-delay="60">
+          <div class="project-cover" aria-hidden="true"><svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#171716"/><rect x="48" y="30" width="150" height="30" rx="6" fill="none" stroke="#f2efe8" stroke-width="2"/><rect x="122" y="72" width="150" height="30" rx="6" fill="#d96a3b"/><rect x="48" y="114" width="110" height="14" rx="6" fill="none" stroke="#f2efe8" stroke-width="2"/><text x="60" y="50" fill="#f2efe8" font-size="12" font-family="monospace">имя? контакт?</text><text x="134" y="92" fill="#f2efe8" font-size="12" font-family="monospace">заявка принята ✓</text></svg></div>
+          <div class="project-top">
+            <div>
+              <h3>Бот для заявок и записи</h3>
+              <div class="role">Telegram-бот для приёма заявок · пример работы</div>
+            </div>
+            <div class="year">2024</div>
+          </div>
+          <p>
+            Клиент пишет боту, тот пошагово собирает имя, контакт и задачу и пересылает
+            заявку владельцу — без почты и CRM. Подтверждение, отмена и повторная
+            отправка — внутри диалога.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">aiogram</span>
+            <span class="tag">Telegram Bot API</span>
+          </div>
+          <div class="result"><b class="muted">пример работы</b> бот для заявок и записи</div>
+          <div class="foot">
+            <span class="tag">telegram-бот</span>
+            <span class="tag">свой проект</span>
+          </div>
+        </article>
+
+        <article class="project reveal" data-tags="web bots" data-delay="120">
+          <div class="project-cover" aria-hidden="true"><svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#171716"/><rect class="win" x="40" y="42" width="60" height="68" fill="none" stroke="#f2efe8" stroke-width="2"/><rect class="win" x="130" y="42" width="60" height="68" fill="none" stroke="#f2efe8" stroke-width="2"/><rect class="win win-accent" x="220" y="42" width="60" height="68" fill="#d96a3b" stroke="#f2efe8" stroke-width="2"/><line x1="0" y1="110" x2="320" y2="110" stroke="#f2efe8" stroke-width="2"/></svg></div>
+          <div class="project-top">
+            <div>
+              <h3>Лендинг для бизнеса</h3>
+              <div class="role">Сайт-витрина под ключ · пример работы</div>
+            </div>
+            <div class="year">2024</div>
+          </div>
+          <p>
+            Одностраничник для небольшой компании: адаптив от телефона до монитора,
+            блоки услуг и цен, форма, которая отправляет заявку прямо в Telegram владельцу —
+            без CRM и почтовых сервисов.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML/CSS/JS</span>
+            <span class="tag">Адаптив</span>
+            <span class="tag">Telegram API</span>
+            <span class="tag">Дизайн</span>
+          </div>
+          <div class="result"><b class="muted">пример работы</b> лендинг для бизнеса</div>
+          <div class="foot">
+            <span class="tag">сайт под ключ</span>
+            <span class="tag">2 недели</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0; padding-bottom: 0;">
+    <div class="container">
+      <div class="cta reveal">
+        <div>
+          <h2>Хотите так же?</h2>
+          <p>Опишите задачу — предложу решение и честно скажу, если проще взять готовое.</p>
+        </div>
+        <a class="btn btn-primary" href="contact.html">Обсудить задачу</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div>© <span class="year">2026</span> Re · собран на HTML, CSS и JS без зависимостей</div>
+    <div class="footer-links">
+      <a href="https://github.com/restti777" target="_blank" rel="noopener">GitHub</a>
+      <a href="contact.html">Связаться</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты — Re</title>
+<meta name="description" content="Связаться: заявка с сайта уходит прямо в Telegram, публичные проекты — на GitHub.">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem("portfolio-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body data-page="contact">
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<nav class="site-nav" id="siteNav">
+  <a class="logo" href="index.html"><span class="logo-mark">Re</span><span class="dim">.dev</span></a>
+  <div class="nav-links">
+    <a href="index.html" data-page-link="home">Главная</a>
+    <a href="projects.html" data-page-link="projects">Проекты</a>
+    <a href="about.html" data-page-link="about">О себе</a>
+    <a href="contact.html" data-page-link="contact">Контакты</a>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Сменить тему">◐</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+
+  <header class="page-head">
+    <div class="container">
+      <div class="kicker">Контакты</div>
+      <h1>Напишите — отвечу в течение дня</h1>
+      <p class="lead">
+        Заявка с формы уходит прямо мне в Telegram: без почты, CRM и менеджеров.
+        Опишите задачу в свободной форме — этого достаточно, чтобы начать.
+      </p>
+    </div>
+  </header>
+
+  <section style="padding-top: 40px;">
+    <div class="container contact-grid">
+      <div class="form-card reveal">
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Как вас зовут <span class="req">*</span></label>
+              <input type="text" id="name" name="name" placeholder="Анна" autocomplete="name" required data-min="2">
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="contact">Куда ответить <span class="req">*</span></label>
+              <input type="text" id="contact" name="contact" placeholder="Telegram, почта или телефон" required data-min="2">
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Что нужно сделать <span class="req">*</span></label>
+            <textarea id="message" name="message" placeholder="Сайт, бот или автоматизация: что за проект, какой срок, что уже есть." required data-min="10"></textarea>
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+
+          <button class="btn btn-primary" type="submit" id="submitBtn">Отправить в Telegram</button>
+          <p class="form-note">Поля со звёздочкой обязательны. Данные уходят только мне — на сервере не хранятся.</p>
+
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+            <span class="check">✓</span>
+            <div>
+              <b>Спасибо!</b>
+              <span>Заявка отправлена — посмотрю и отвечу.</span>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <aside class="reveal" data-delay="120">
+        <div class="contact-list">
+          <a class="contact-item" href="https://github.com/restti777" target="_blank" rel="noopener">
+            <div class="ico">◆</div>
+            <div class="txt">
+              <small>GitHub</small>
+              <b>github.com/restti777</b>
+            </div>
+          </a>
+
+          <!-- TODO: замените на свою ссылку Telegram, когда добавите -->
+          <div class="contact-item">
+            <div class="ico">✈</div>
+            <div class="txt">
+              <small>Telegram</small>
+              <b>добавлю позже</b>
+            </div>
+          </div>
+
+          <!-- TODO: замените на свою почту, когда добавите -->
+          <div class="contact-item">
+            <div class="ico">✉</div>
+            <div class="txt">
+              <small>Почта</small>
+              <b>добавлю позже</b>
+            </div>
+          </div>
+        </div>
+
+        <p class="form-note" style="margin-top: 16px;">
+          Пока Telegram и почта не указаны — проще всего оставить заявку через форму:
+          она уходит мне в личные сообщения.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="kicker">Вопросы</div>
+        <h2>О чём обычно спрашивают</h2>
+        <p>Если вашего вопроса нет — напишите в форме, отвечу лично.</p>
+      </div>
+
+      <div class="faq">
+        <details class="reveal">
+          <summary>Что вы делаете?</summary>
+          <p>Сайты и визитки, Telegram-ботов и автоматизацию: парсеры, отчёты в Telegram, скрипты, которые снимают ручную работу. Есть опыт серверной части на Java. Могу сделать проект целиком — от идеи и дизайна до запуска.</p>
+        </details>
+        <details class="reveal" data-delay="60">
+          <summary>Сколько это стоит?</summary>
+          <p>Зависит от задачи: визитка, бот и автоматизация стоят по-разному. Опишите, что нужно, — назову вилку сразу, а точную цену после того, как пойму объём.</p>
+        </details>
+        <details class="reveal" data-delay="120">
+          <summary>Сколько времени занимает?</summary>
+          <p>Сайт-визитка — около двух недель, Telegram-бот — от недели до месяца, небольшая автоматизация — от пары дней. Сроки называю до старта и держу в курсе по ходу работы.</p>
+        </details>
+        <details class="reveal" data-delay="180">
+          <summary>Как проходит работа?</summary>
+          <p>Обсуждаем задачу и результат, который нужен. Дальше показываю план и прототип, делаю по этапам, запускаем. Оплата — частями по этапам, без предоплаты за всё сразу.</p>
+        </details>
+        <details class="reveal" data-delay="240">
+          <summary>Можно посмотреть код?</summary>
+          <p>Публичные проекты лежат на <a href="https://github.com/restti777" target="_blank" rel="noopener">GitHub</a>. По остальным — покажу архитектуру и решения на созвоне.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div>© <span class="year">2026</span> Re · собран на HTML, CSS и JS без зависимостей</div>
+    <div class="footer-links">
+      <a href="https://github.com/restti777" target="_blank" rel="noopener">GitHub</a>
+      <a href="contact.html">Связаться</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
