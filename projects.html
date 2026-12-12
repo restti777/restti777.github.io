@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Контакты — Re</title>
-<meta name="description" content="Связаться: заявка с сайта уходит прямо в Telegram, публичные проекты — на GitHub.">
+<title>Проекты — Re</title>
+<meta name="description" content="Проекты: Dusk VPN — сервис свободного интернета в Telegram, бот для заявок и записи, лендинг для бизнеса с формой заявок в Telegram.">
 <link rel="stylesheet" href="assets/style.css">
 <script>try{var t=localStorage.getItem("portfolio-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
-<body data-page="contact">
+<body data-page="projects">
 
 <a class="skip-link" href="#main">Перейти к содержимому</a>
 
@@ -33,117 +33,117 @@
 
   <header class="page-head">
     <div class="container">
-      <div class="kicker">Контакты</div>
-      <h1>Напишите — отвечу в течение дня</h1>
+      <div class="kicker">Проекты</div>
+      <h1>Что уже сделано</h1>
       <p class="lead">
-        Заявка с формы уходит прямо мне в Telegram: без почты, CRM и менеджеров.
-        Опишите задачу в свободной форме — этого достаточно, чтобы начать.
+        Один проект — флагманский, сейчас приостановлен, ещё два — примеры работ,
+        которые показывают, что я делаю.
       </p>
+
+      <div class="filter-bar" id="filterBar" role="group" aria-label="Фильтр проектов">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button class="filter-btn" type="button" data-filter="bots" aria-pressed="false">Telegram-боты</button>
+        <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Сайты</button>
+        <button class="filter-btn" type="button" data-filter="automation" aria-pressed="false">Автоматизация</button>
+        <span class="filter-count">показано: <b id="projectCount">3</b></span>
+      </div>
     </div>
   </header>
 
-  <section style="padding-top: 40px;">
-    <div class="container contact-grid">
-      <div class="form-card reveal">
-        <form id="contactForm" novalidate>
-          <div class="form-row">
-            <div class="field">
-              <label for="name">Как вас зовут <span class="req">*</span></label>
-              <input type="text" id="name" name="name" placeholder="Анна" autocomplete="name" required data-min="2">
-              <span class="field-error" aria-live="polite"></span>
-            </div>
-            <div class="field">
-              <label for="contact">Куда ответить <span class="req">*</span></label>
-              <input type="text" id="contact" name="contact" placeholder="Telegram, почта или телефон" required data-min="2">
-              <span class="field-error" aria-live="polite"></span>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="message">Что нужно сделать <span class="req">*</span></label>
-            <textarea id="message" name="message" placeholder="Сайт, бот или автоматизация: что за проект, какой срок, что уже есть." required data-min="10"></textarea>
-            <span class="field-error" aria-live="polite"></span>
-          </div>
-
-          <button class="btn btn-primary" type="submit" id="submitBtn">Отправить в Telegram</button>
-          <p class="form-note">Поля со звёздочкой обязательны. Данные уходят только мне — на сервере не хранятся.</p>
-
-          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
-            <span class="check">✓</span>
+  <section style="padding-top: 0;">
+    <div class="container">
+      <div class="projects">
+        <article class="project reveal" data-tags="bots automation">
+          <div class="project-cover" aria-hidden="true"><svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#171716"/><circle class="sun" cx="160" cy="76" r="42" fill="#d96a3b"/><circle cx="42" cy="28" r="3" fill="#f2efe8"/><circle cx="282" cy="24" r="3" fill="#f2efe8"/><circle cx="248" cy="52" r="2" fill="#f2efe8"/><path d="M0 118 L80 82 L150 118 L230 84 L320 118" fill="none" stroke="#f2efe8" stroke-opacity=".5" stroke-width="2"/><text x="16" y="140" fill="#f2efe8" font-size="12" font-family="monospace">DUSK · TELEGRAM</text></svg></div>
+          <div class="project-top">
             <div>
-              <b>Спасибо!</b>
-              <span>Заявка отправлена — посмотрю и отвечу.</span>
+              <h3>Dusk VPN</h3>
+              <div class="role">Сервис свободного интернета в Telegram · всё сделано мной</div>
             </div>
+            <div class="year">2025</div>
           </div>
-        </form>
+          <p>
+            Идея, бот, выдача доступа, оплата и инфраструктура — полностью мой проект.
+            Пользователь открывал бота, получал доступ и пользовался сервисом без
+            инструкций и переписки с поддержкой.
+          </p>
+          <div class="tags">
+            <span class="tag">Telegram Bot</span>
+            <span class="tag">Python</span>
+            <span class="tag">Инфраструктура</span>
+            <span class="tag">Оплата</span>
+          </div>
+          <div class="result"><b>приостановлен</b> работал и приносил живых пользователей</div>
+          <div class="foot">
+            <span class="tag">сольный проект</span>
+            <span class="tag">детали конфиденциальны</span>
+          </div>
+        </article>
+
+        <article class="project reveal" data-tags="bots" data-delay="60">
+          <div class="project-cover" aria-hidden="true"><svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#171716"/><rect x="48" y="30" width="150" height="30" rx="6" fill="none" stroke="#f2efe8" stroke-width="2"/><rect x="122" y="72" width="150" height="30" rx="6" fill="#d96a3b"/><rect x="48" y="114" width="110" height="14" rx="6" fill="none" stroke="#f2efe8" stroke-width="2"/><text x="60" y="50" fill="#f2efe8" font-size="12" font-family="monospace">имя? контакт?</text><text x="134" y="92" fill="#f2efe8" font-size="12" font-family="monospace">заявка принята ✓</text></svg></div>
+          <div class="project-top">
+            <div>
+              <h3>Бот для заявок и записи</h3>
+              <div class="role">Telegram-бот для приёма заявок · пример работы</div>
+            </div>
+            <div class="year">2024</div>
+          </div>
+          <p>
+            Клиент пишет боту, тот пошагово собирает имя, контакт и задачу и пересылает
+            заявку владельцу — без почты и CRM. Подтверждение, отмена и повторная
+            отправка — внутри диалога.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">aiogram</span>
+            <span class="tag">Telegram Bot API</span>
+          </div>
+          <div class="result"><b class="muted">пример работы</b> бот для заявок и записи</div>
+          <div class="foot">
+            <span class="tag">telegram-бот</span>
+            <span class="tag">свой проект</span>
+          </div>
+        </article>
+
+        <article class="project reveal" data-tags="web bots" data-delay="120">
+          <div class="project-cover" aria-hidden="true"><svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#171716"/><rect class="win" x="40" y="42" width="60" height="68" fill="none" stroke="#f2efe8" stroke-width="2"/><rect class="win" x="130" y="42" width="60" height="68" fill="none" stroke="#f2efe8" stroke-width="2"/><rect class="win win-accent" x="220" y="42" width="60" height="68" fill="#d96a3b" stroke="#f2efe8" stroke-width="2"/><line x1="0" y1="110" x2="320" y2="110" stroke="#f2efe8" stroke-width="2"/></svg></div>
+          <div class="project-top">
+            <div>
+              <h3>Лендинг для бизнеса</h3>
+              <div class="role">Сайт-витрина под ключ · пример работы</div>
+            </div>
+            <div class="year">2024</div>
+          </div>
+          <p>
+            Одностраничник для небольшой компании: адаптив от телефона до монитора,
+            блоки услуг и цен, форма, которая отправляет заявку прямо в Telegram владельцу —
+            без CRM и почтовых сервисов.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML/CSS/JS</span>
+            <span class="tag">Адаптив</span>
+            <span class="tag">Telegram API</span>
+            <span class="tag">Дизайн</span>
+          </div>
+          <div class="result"><b class="muted">пример работы</b> лендинг для бизнеса</div>
+          <div class="foot">
+            <span class="tag">сайт под ключ</span>
+            <span class="tag">3–5 дней</span>
+          </div>
+        </article>
       </div>
-
-      <aside class="reveal" data-delay="120">
-        <div class="contact-list">
-          <a class="contact-item" href="https://github.com/restti777" target="_blank" rel="noopener">
-            <div class="ico">◆</div>
-            <div class="txt">
-              <small>GitHub</small>
-              <b>github.com/restti777</b>
-            </div>
-          </a>
-
-          <!-- TODO: замените на свою ссылку Telegram, когда добавите -->
-          <div class="contact-item">
-            <div class="ico">✈</div>
-            <div class="txt">
-              <small>Telegram</small>
-              <b>добавлю позже</b>
-            </div>
-          </div>
-
-          <!-- TODO: замените на свою почту, когда добавите -->
-          <div class="contact-item">
-            <div class="ico">✉</div>
-            <div class="txt">
-              <small>Почта</small>
-              <b>добавлю позже</b>
-            </div>
-          </div>
-        </div>
-
-        <p class="form-note" style="margin-top: 16px;">
-          Пока Telegram и почта не указаны — проще всего оставить заявку через форму:
-          она уходит мне в личные сообщения.
-        </p>
-      </aside>
     </div>
   </section>
 
-  <section>
+  <section style="padding-top: 0; padding-bottom: 0;">
     <div class="container">
-      <div class="sec-head reveal">
-        <div class="kicker">Вопросы</div>
-        <h2>О чём обычно спрашивают</h2>
-        <p>Если вашего вопроса нет — напишите в форме, отвечу лично.</p>
-      </div>
-
-      <div class="faq">
-        <details class="reveal">
-          <summary>Что вы делаете?</summary>
-          <p>Сайты и визитки, Telegram-ботов и автоматизацию: парсеры, отчёты в Telegram, скрипты, которые снимают ручную работу. Есть опыт серверной части на Java. Могу сделать проект целиком — от идеи и дизайна до запуска.</p>
-        </details>
-        <details class="reveal" data-delay="60">
-          <summary>Сколько это стоит?</summary>
-          <p>Зависит от задачи: визитка, бот и автоматизация стоят по-разному. Опишите, что нужно, — назову вилку сразу, а точную цену после того, как пойму объём.</p>
-        </details>
-        <details class="reveal" data-delay="120">
-          <summary>Сколько времени занимает?</summary>
-          <p>Сайт-визитка — 3–5 дней, Telegram-бот — от 3 дней до двух недель, небольшая автоматизация — 1–2 дня. Сроки называю до старта и держу в курсе по ходу работы.</p>
-        </details>
-        <details class="reveal" data-delay="180">
-          <summary>Как проходит работа?</summary>
-          <p>Обсуждаем задачу и результат, который нужен. Дальше показываю план и прототип, делаю по этапам, запускаем. Оплата — частями по этапам, без предоплаты за всё сразу.</p>
-        </details>
-        <details class="reveal" data-delay="240">
-          <summary>Можно посмотреть код?</summary>
-          <p>Публичные проекты лежат на <a href="https://github.com/restti777" target="_blank" rel="noopener">GitHub</a>. По остальным — покажу архитектуру и решения в переписке.</p>
-        </details>
+      <div class="cta reveal">
+        <div>
+          <h2>Хотите так же?</h2>
+          <p>Опишите задачу — предложу решение и честно скажу, если проще взять готовое.</p>
+        </div>
+        <a class="btn btn-primary" href="contact.html">Обсудить задачу</a>
       </div>
     </div>
   </section>
