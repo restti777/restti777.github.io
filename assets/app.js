@@ -1,26 +1,13 @@
 /* =========================================================
    Сайт-визитка — общий скрипт
    Тема, мобильное меню, появление блоков, счётчики,
-   фильтр проектов, отправка заявки в Telegram. Без зависимостей.
+   фильтр проектов. Без зависимостей.
    ========================================================= */
 (function () {
   "use strict";
 
   var root = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* =========================================================
-     НАСТРОЙКА ЗАЯВОК — безопасно, через Cloudflare Worker
-     ---------------------------------------------------------
-     Токен бота в этот файл НЕ вписывать: всё, что здесь лежит,
-     видно любому посетителю сайта. Токен и chat_id живут
-     только как секреты Worker (BOT_TOKEN и CHAT_ID),
-     а сюда вписывается только адрес Worker, например:
-       var LEADS_URL = "https://re-leads.workers.dev";
-     Пока адрес пустой, форма честно пишет,
-     что отправка не настроена. Подробности — в WORKER-SETUP.md.
-     ========================================================= */
-  var LEADS_URL = "https://solitary-dawn-3b10.pahaselez323.workers.dev";
 
   /* ---------- ТЕМА ---------- */
   var THEME_KEY = "portfolio-theme";
@@ -207,167 +194,6 @@
     });
   }
 
-  /* ---------- ЗАЯВКА В TELEGRAM (через Worker-прокси) ---------- */
-  function sendLead(payload) {
-    if (!("fetch" in window)) {
-      return Promise.reject(new Error("fetch не поддерживается"));
-    }
-
-    // Токен здесь не используется и не хранится: его знает только Worker.
-    return fetch(LEADS_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: payload.name,
-        contact: payload.contact,
-        message: payload.message
-      })
-    }).then(function (response) {
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      return response.json();
-    }).then(function (data) {
-      if (!data || !data.ok) {
-        throw new Error((data && data.description) || "Worker вернул ошибку");
-      }
-      return true;
-    });
-  }
-
-  /* ---------- ВАЛИДАЦИЯ И ОТПРАВКА ФОРМЫ ---------- */
-  var form = document.getElementById("contactForm");
-
-  if (form) {
-    var result = document.getElementById("formSuccess");
-    var submitBtn = document.getElementById("submitBtn");
-    var submitLabel = submitBtn ? submitBtn.textContent : "";
-
-    function fieldOf(input) { return input.closest(".field"); }
-
-    function setError(input, message) {
-      var field = fieldOf(input);
-      var box = field ? field.querySelector(".field-error") : null;
-      if (field) field.classList.toggle("invalid", Boolean(message));
-      if (box) box.textContent = message || "";
-      input.setAttribute("aria-invalid", message ? "true" : "false");
-    }
-
-    function validate(input) {
-      var value = input.value.trim();
-
-      if (input.hasAttribute("required") && !value) {
-        setError(input, "Пожалуйста, заполните это поле.");
-        return false;
-      }
-
-      if (input.type === "email" && value && !/^[^\s@]+@[^\s@]+\.[a-zA-Zа-яА-Я]{2,}$/.test(value)) {
-        setError(input, "Похоже, в адресе опечатка: нужен вид name@domain.ru");
-        return false;
-      }
-
-      var min = Number(input.getAttribute("data-min") || 0);
-      if (min && value.length < min) {
-        setError(input, "Нужно минимум " + min + " символов, сейчас " + value.length + ".");
-        return false;
-      }
-
-      setError(input, "");
-      return true;
-    }
-
-    function showResult(state, title, text) {
-      if (!result) return;
-      var icon = result.querySelector(".check");
-      var heading = result.querySelector("b");
-      var body = result.querySelector("div span");
-
-      result.classList.add("show");
-      result.classList.remove("is-error");
-      result.classList.remove("is-notice");
-      if (state === "error") result.classList.add("is-error");
-      if (state === "notice") result.classList.add("is-notice");
-
-      if (icon) icon.textContent = state === "ok" ? "\u2713" : (state === "notice" ? "i" : "!");
-      if (heading) heading.textContent = title;
-      if (body) body.textContent = text;
-    }
-
-    function hideResult() {
-      if (!result) return;
-      result.classList.remove("show");
-      result.classList.remove("is-error");
-      result.classList.remove("is-notice");
-    }
-
-    function setBusy(state) {
-      if (!submitBtn) return;
-      submitBtn.disabled = state;
-      submitBtn.textContent = state ? "Отправляю…" : submitLabel;
-    }
-
-    var inputs = Array.prototype.slice.call(form.querySelectorAll("input, textarea"));
-
-    inputs.forEach(function (input) {
-      input.addEventListener("blur", function () { validate(input); });
-      input.addEventListener("input", function () {
-        var field = fieldOf(input);
-        if (field && field.classList.contains("invalid")) validate(input);
-      });
-    });
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      var firstBad = null;
-      inputs.forEach(function (input) {
-        if (!validate(input) && !firstBad) firstBad = input;
-      });
-
-      if (firstBad) {
-        firstBad.focus();
-        hideResult();
-        return;
-      }
-
-      var payload = {
-        name: form.querySelector("#name").value.trim(),
-        contact: form.querySelector("#contact").value.trim(),
-        message: form.querySelector("#message").value.trim()
-      };
-
-      if (!LEADS_URL) {
-        showResult(
-          "notice",
-          "Отправка пока не настроена",
-          "Worker ещё не подключён: впишите его адрес в LEADS_URL в assets/app.js (см. WORKER-SETUP.md)."
-        );
-        if (window.console && console.info) {
-          console.info("Заявки не уходят: задайте LEADS_URL в assets/app.js");
-        }
-        return;
-      }
-
-      setBusy(true);
-
-      sendLead(payload).then(function () {
-        form.reset();
-        inputs.forEach(function (input) { setError(input, ""); });
-        showResult(
-          "ok",
-          "Спасибо, " + payload.name.split(" ")[0] + "!",
-          "Заявка ушла мне в Telegram — отвечу в течение дня."
-        );
-        setBusy(false);
-      }, function () {
-        showResult(
-          "error",
-          "Не удалось отправить",
-          "Похоже, нет связи или бот недоступен. Напишите напрямую в Telegram — заявка не дошла."
-        );
-        setBusy(false);
-      });
-    });
-  }
-
   /* ---------- КОПИРОВАНИЕ (кнопки [data-copy] на странице контактов) ---------- */
   var copyBtns = Array.prototype.slice.call(document.querySelectorAll("[data-copy]"));
 
@@ -415,5 +241,7 @@
     years[y].textContent = new Date().getFullYear();
   }
 })();
+
+
 
 
